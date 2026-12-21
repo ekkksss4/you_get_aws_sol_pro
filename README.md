@@ -20,6 +20,27 @@
 - `src/`: 스크립트 및 도구 코드
 
 ## 빠른 시작
+브라우저에서 [SAP-C02 v13](viewer/index13.html) 또는 [DEA-C01](viewer/dea-c01.html)을 직접 엽니다. 두 뷰어의 풀이 기록은 브라우저에 별도로 저장됩니다.
+
+### DEA-C01
+
+- **문제 힌트**는 핵심 조건을 노란색으로 표시합니다. **문제+정답 힌트**는 정답 보기의 핵심 문구를 초록색으로 표시하고 조건과 정답의 연결을 보여 줍니다. 같은 버튼을 다시 누르면 힌트가 숨겨집니다.
+- 채점은 원본 PDF의 정답표를 따릅니다. 표기나 조건에 의문이 있는 일부 문항은 정답 힌트에 ‘원문 확인’ 메모가 있습니다. 자동 진행은 직접 선택한 답과 정답률을 바꾸지 않습니다.
+- [힌트 목록](data/dea-c01/hints.tsv)은 정답 보기당 한 행입니다. 인용 문구가 여러 개면 ` · `로 구분합니다. 인용은 [추출된 문제](data/dea-c01/questions.json)의 해당 본문이나 정답 보기와 일치해야 합니다.
+- 원본 PDF 링크와 데이터 재생성에는 로컬 파일 `data/raw/DEA-C01_Examtopics_Kor.pdf`가 필요합니다. 학습 화면은 내장 데이터만으로 동작합니다.
+
+힌트를 수정한 뒤 프로젝트 루트에서 다음 명령을 실행합니다. Python 3.12와 PyMuPDF 1.28.2에서 검증했습니다.
+
+```sh
+python -m pip install pymupdf==1.28.2
+python src/build_dea_c01.py --highlight-pdf
+python src/build_dea_c01.py --check --highlight-pdf
+```
+
+`--highlight-pdf`를 생략하면 JSON과 뷰어 데이터만 생성합니다. 옵션을 지정하면 [형광펜 PDF 사본](output/pdf/DEA-C01-highlighted.pdf)도 만듭니다. `--check`는 파일을 쓰지 않고 기존 결과를 검사합니다. 이 스크립트는 현재 366문항 판본에 맞춰져 있습니다. Q68, Q253, Q257의 이미지 예시와 원문 확인 메모는 스크립트에 기록했습니다.
+
+### 초기 버전에서 JSON 불러오기
+
 1. [docs/FORMAT_RULES.md](docs/FORMAT_RULES.md)에서 출력 규칙을 확인합니다.
 2. [docs/PDF_TO_JSON.md](docs/PDF_TO_JSON.md)의 형식으로 문제 JSON을 준비합니다.
 3. [viewer/index.html](viewer/index.html)을 열고 JSON 파일을 불러옵니다.

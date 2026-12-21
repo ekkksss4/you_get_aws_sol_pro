@@ -1,4 +1,7 @@
-const PROGRESS_STORAGE_KEY = "awsQuestionViewerV13Progress";
+const isDea = document.body.classList.contains("dea");
+// Group by the underlying task. Q25 and Q328 differ in their optimization goal.
+const deaPairs = [[3, 298], [5, 191], [25, 328], [70, 127], [155, 188]];
+const PROGRESS_STORAGE_KEY = isDea ? "awsQuestionViewerDEAC01Progress" : "awsQuestionViewerV13Progress";
 
 const state = {
   questions: [],
@@ -76,6 +79,77 @@ function markedText(text, highlights) {
   return rendered;
 }
 
+// Match once in the original text, so overlapping excerpts cannot alter markup.
+function markedExcerpts(text, phrases) {
+  const ranges = phrases.map((phrase) => {
+    const start = text.indexOf(phrase);
+    return [start, start + phrase.length];
+  }).filter(([start]) => start >= 0).sort(([a], [b]) => a - b);
+  let end = 0;
+  let html = "";
+  for (const [start, stop] of ranges) {
+    if (stop <= end) continue;
+    html += escapeHtml(text.slice(end, start));
+    html += `<mark>${escapeHtml(text.slice(Math.max(end, start), stop))}</mark>`;
+    end = stop;
+  }
+  return html + escapeHtml(text.slice(end));
+}
+
+function setDeaDeck(deck, number = currentQuestion()?.qNumber) {
+  stopAutoPlay();
+  const all = window.DEA_C01;
+  const pair = deaPairs.find(numbers => numbers.includes(number));
+  if (deck === "unique") {
+    const excluded = new Set(deaPairs.map(([, duplicate]) => duplicate));
+    state.questions = all.filter(q => !excluded.has(q.qNumber));
+    if (pair) number = pair[0];
+  } else if (deck === "pairs") {
+    state.questions = deaPairs.flat().map(n => all.find(q => q.qNumber === n));
+  } else {
+    state.questions = all;
+  }
+  state.index = Math.max(0, state.questions.findIndex(q => q.qNumber === number));
+  document.querySelectorAll("[data-deck]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.deck === deck));
+  });
+  render();
+}
+
+function renderDea(current, showAnswerHints) {
+  const pairInfo = document.getElementById("pairInfo");
+  const comparing = document.querySelector('[data-deck="pairs"][aria-pressed="true"]');
+  pairInfo.hidden = !comparing;
+  if (comparing) {
+    const index = Math.floor(state.index / 2);
+    const [first, second] = deaPairs[index];
+    const note = first === 25 ? "비용 효율과 데이터 이동·실행 시간 조건을 비교하세요." : "같은 요구 사항이 어떻게 표현됐는지 비교하세요.";
+    pairInfo.textContent = `${index + 1}번째 쌍 · Q${first} ↔ Q${second} · ${note}`;
+  }
+  const source = document.getElementById("sourcePage");
+  source.href = `../data/raw/DEA-C01_Examtopics_Kor.pdf#page=${current.page}`;
+  source.textContent = `원본 PDF ${current.page}쪽 ↗`;
+  const example = document.getElementById("example");
+  const sample = current.example;
+  if (Array.isArray(sample)) {
+    example.innerHTML = "<table>" + sample.map((row, index) => {
+      const tag = index ? "td" : "th";
+      return "<tr>" + row.map((value) => `<${tag}>${escapeHtml(value)}</${tag}>`).join("") + "</tr>";
+    }).join("") + "</table>";
+  } else {
+    example.innerHTML = sample ? `<pre>${escapeHtml(JSON.stringify(sample, null, 2))}</pre>` : "";
+  }
+  const links = document.getElementById("links");
+  links.hidden = !showAnswerHints;
+  links.replaceChildren();
+  if (!showAnswerHints) return;
+  links.innerHTML = current.answers.map((label) => {
+    const pair = current.hints[label];
+    return `<div>${escapeHtml(pair.question.join(" · "))} → <strong>${label}. ${escapeHtml(pair.answer.join(" · "))}</strong></div>`;
+  }).join("");
+  if (current.review) links.innerHTML += `<p><strong>원문 확인</strong> · ${escapeHtml(current.review)}</p>`;
+}
+
 function currentQuestion() {
   return state.questions[state.index];
 }
@@ -132,12 +206,16 @@ function render() {
   const isCorrect = isComplete && !hasWrongChoice;
   const isMultiAnswer = current.answers.length > 1;
 
-  qTitleEl.textContent = `Q${current.qNumber}`;
+  qTitleEl.textContent = `Q${current.qNumber}` + (isDea && isMultiAnswer ? ` · ${current.answers.length}개 선택` : "");
   const showQuestionHints = state.highlightMode !== "none";
   const showAnswerHints = state.highlightMode === "question-answer";
-  qTextEl.innerHTML = showQuestionHints
-    ? markedText(current.question, current.highlights)
-    : escapeHtml(current.question);
+  if (isDea) renderDea(current, showAnswerHints);
+  const withHints = (text, label) => {
+    if (!isDea) return markedText(text, current.highlights);
+    const phrases = label ? current.hints[label].answer : Object.values(current.hints).flatMap(pair => pair.question);
+    return markedExcerpts(text, phrases);
+  };
+  qTextEl.innerHTML = showQuestionHints ? withHints(current.question) : escapeHtml(current.question);
   choiceListEl.innerHTML = current.choices.map((choice) => {
     const selected = selectedLabelsForQuestion.includes(choice.label);
     const correct = selected && current.answers.includes(choice.label);
@@ -147,7 +225,7 @@ function render() {
     if (selected && !current.answers.includes(choice.label)) classNames.push("quiz-choice--wrong");
     const inputType = isMultiAnswer ? "checkbox" : "radio";
     const choiceText = showAnswerHints && current.answers.includes(choice.label)
-      ? markedText(choice.text, current.highlights)
+      ? withHints(choice.text, choice.label)
       : escapeHtml(choice.text);
     return `<label class="${classNames.join(" ")}">
       <input type="${inputType}" name="question-${state.index}" value="${escapeHtml(choice.label)}"${selected ? " checked" : ""}>
@@ -198,7 +276,7 @@ function move(delta) {
 }
 
 function selectCorrectAnswer(question = currentQuestion()) {
-  if (!question) return;
+  if (!question || isDea) return;
   state.selections.set(question.qNumber, [...question.answers]);
   saveSelections();
 }
@@ -258,6 +336,11 @@ document.getElementById("jumpBtn").addEventListener("click", () => {
   stopAutoPlay();
   const target = state.questions.findIndex((question) => question.qNumber === Number(jumpInput.value));
   if (target < 0) {
+    if (isDea && window.DEA_C01?.some(q => q.qNumber === Number(jumpInput.value))) {
+      setDeaDeck("all", Number(jumpInput.value));
+      statusEl.textContent = "현재 범위 밖의 문항이라 전체 문항으로 전환했습니다.";
+      return;
+    }
     statusEl.textContent = `Q${jumpInput.value}를 찾을 수 없습니다.`;
     return;
   }
@@ -341,6 +424,16 @@ questionAnswerHintBtn.addEventListener("click", () => setHighlightMode("question
 
 async function loadData() {
   try {
+    if (isDea) {
+      if (!window.DEA_C01?.length) throw new Error("dea-c01.data.js 파일을 확인하세요.");
+      state.questions = window.DEA_C01;
+      restoreSelections();
+      document.querySelectorAll("[data-deck]").forEach(button => {
+        button.addEventListener("click", () => setDeaDeck(button.dataset.deck));
+      });
+      render();
+      return;
+    }
     const embeddedQuestions = Array.isArray(window.DEFAULT_QUESTIONS_V11) ? window.DEFAULT_QUESTIONS_V11 : null;
     const embeddedHighlights = Array.isArray(window.DEFAULT_PDF_HIGHLIGHTS) ? window.DEFAULT_PDF_HIGHLIGHTS : null;
     if (embeddedQuestions && embeddedHighlights) {

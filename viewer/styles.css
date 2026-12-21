@@ -95,6 +95,62 @@ body {
   color: var(--muted);
 }
 
+.hero a, .dea-heading a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.dea-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dea .controls, .dea .quiz-choices, .dea .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dea .nav, .dea .jump { flex-wrap: wrap; }
+.dea-decks {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.dea-decks button[aria-pressed="false"] {
+  color: var(--muted);
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+}
+#pairInfo {
+  color: var(--muted);
+  font-size: .95rem;
+  margin-bottom: 12px;
+}
+.dea .question mark { background: #ffe483; }
+.dea .quiz-choice mark { background: #8cebc8; }
+.dea mark { color: #122032; border-radius: 3px; }
+.dea-example { overflow-x: auto; }
+.dea-example table { border-collapse: collapse; font-size: 0.9rem; white-space: nowrap; }
+.dea-example th, .dea-example td { border: 1px solid var(--line); padding: 6px 9px; }
+.dea-example th, .dea-example pre { background: var(--panel-strong); }
+.dea-example pre { padding: 12px; margin: 0; }
+
+.dea-links {
+  margin-top: 12px;
+  padding: 12px 16px;
+  line-height: 1.7;
+  background: var(--panel-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+
+.dea-links p { margin: 8px 0 0; color: var(--muted); }
+
 .controls {
   margin-top: 22px;
   padding: 14px;

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEA-C01 · Data Engineer – Associate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="v6 v10 dea">
+  <main class="page">
+    <header class="hero">
+      <h1>DEA-C01 · Data Engineer – Associate</h1>
+      <p>원본 PDF의 정답표로 채점합니다. 자동 진행 중에는 풀이 기록이 바뀌지 않습니다. <a href="index13.html">SAP-C02로 이동</a></p>
+    </header>
+
+    <section class="controls">
+      <div class="dea-decks" role="group" aria-label="학습 범위">
+        <button type="button" data-deck="all" aria-pressed="true">전체 366문항</button>
+        <button type="button" data-deck="unique" aria-pressed="false">중복 후보 제외 361문항</button>
+        <button type="button" data-deck="pairs" aria-pressed="false">중복 비교 5쌍</button>
+      </div>
+      <div class="nav">
+        <button id="prevBtn" type="button">이전</button>
+        <span id="progress">0 / 0</span>
+        <button id="nextBtn" type="button">다음</button>
+        <button id="darkModeBtn" type="button">다크모드</button>
+        <button id="blueLightBtn" type="button" class="theme-btn">파랑 연하게</button>
+        <button id="blueDeepBtn" type="button" class="theme-btn">파랑 진하게</button>
+        <button id="skyBtn" type="button" class="theme-btn">하늘색</button>
+        <button id="questionHintBtn" type="button" class="hint-btn">문제 힌트</button>
+        <button id="questionAnswerHintBtn" type="button" class="hint-btn">문제+정답 힌트</button>
+      </div>
+      <div class="jump">
+        <label for="jumpInput">Q번호 이동</label>
+        <input id="jumpInput" type="number" min="1" />
+        <button id="jumpBtn" type="button">이동</button>
+        <output id="accuracy" class="accuracy" title="완료된 문항의 최신 선택 기준">정답률 -- (0/0)</output>
+        <input id="autoPlaySeconds" type="number" min="1" max="30" step="1" value="10" aria-label="자동 진행 간격(초)" />
+        <button id="autoPlayBtn" type="button" aria-pressed="false">시작</button>
+      </div>
+    </section>
+
+    <section id="status" class="status">데이터를 불러오는 중입니다.</section>
+
+    <article id="card" class="card hidden">
+      <div class="dea-heading">
+        <h2 id="qTitle"></h2>
+        <a id="sourcePage" target="_blank" rel="noopener"></a>
+      </div>
+      <div id="pairInfo" hidden></div>
+      <p id="qText" class="question"></p>
+      <div id="example" class="dea-example"></div>
+      <fieldset id="choiceList" class="quiz-choices">
+        <legend class="sr-only">답 선택</legend>
+      </fieldset>
+      <p id="answer" class="answer"></p>
+      <aside id="links" class="dea-links" hidden></aside>
+    </article>
+  </main>
+  <script src="dea-c01.data.js"></script>
+  <script src="app13.js"></script>
+</body>
+</html>

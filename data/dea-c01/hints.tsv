@@ -1,0 +1,407 @@
+문항	문제 조건	정답	정답 문구
+1	Glue 작업 · S3 VPC 게이트웨이 엔드포인트에 문제	D	라우팅 테이블 · 인바운드 및 아웃바운드 경로
+2	동일한 국가에 있는 고객의 데이터에만	B	Lake Formation · 행 수준 보안
+3	타사 데이터 세트를 통합	A	API 호출 · Data Exchange
+4	데이터 분석	B	S3 · Athena
+4	중앙 집중식 데이터 거버넌스 · 액세스 제어	E	Lake Formation
+5	많은 AWS Lambda 함수 · 사용자 지정 Python 스크립트	B	Lambda 계층으로 패키징
+6	크롤링 · 데이터 파이프라인도 조정	B	Glue workflows
+7	Redshift · 거래 애플리케이션 내에서 쿼리	B	Redshift 데이터 API
+8	Athena · 쿼리 기록에 대한 액세스를 분리	B	Athena 작업 그룹 · 태그 · IAM 정책
+9	특정 시간에 · 필요가 없습니다 · 비용 효율적	A	FLEX 실행 클래스
+10	.csv 파일 · 업로드하는 경우에만	A	s3:ObjectCreated:* · 접미사에 .csv · 필터 규칙
+11	압축되지 않은 .csv · 특정 열을 선택	C	Apache Parquet · Snappy 압축
+12	센서 데이터 · 운영 효율성을 실시간으로 표시	A	Apache Flink · Timestream · Grafana 대시보드
+13	Glue 크롤러 · 매일 S3 데이터에 액세스	B	AWSGlueServiceRole · S3 버킷 경로 · 일일 일정
+14	Redshift 테이블의 로드 상태 · Lambda 함수를 호출	B	Redshift Data API · EventBridge 규칙
+15	온프레미스 · 5TB · 매일 약 5% · 자동화 · 예약	A	DataSync
+16	온프레미스 Microsoft SQL Server · RDS · 다운타임을 최소화	B	Database Migration Service
+17	매시간	A	매시간 · Glue 트리거
+17	RDS 및 MongoDB · Redshift	D	Glue 연결
+18	Redshift · 동시성 확장을 활성화	B	워크로드 관리(WLM) 대기열 수준
+19	Athena 쿼리를 조율	A	Lambda · start_query_execution
+19	Athena 쿼리를 조율 · 15 분 이상	B	Step Functions · 대기 상태 · get_query_execution
+20	Apache Pig, Apache Oozie · Apache Spark · 페타바이트	B	EMR
+21	프로파일링 · PII 를 난독화	B	Glue Studio · PII 감지 변환 · Step Functions
+22	Glue · EMR · 자동화된 오케스트레이션	B	Step Functions tasks
+23	6 개월에서 2 년 · 한 달에 한두 번 · 1 년에 한두 번	C	6 개월 후 · S3 Standard-IA · 2 년 후 · S3 Glacier Deep Archive
+24	BI 클러스터 · 컴퓨팅 리소스 사용을 최소화	A	Redshift 데이터 공유 · 소비자로 설정
+25	일회성 분석 · 여러 소스의 데이터를 결합	C	Athena Federated Query
+26	높은 신뢰성 · 장기 실행	B	S3 · 영구 데이터 저장소
+26	EMR · 장기 실행	D	코어 노드와 작업 노드 · Graviton
+27	Kinesis Data Streams · Redshift · 실시간에 가까운	C	외부 스키마 · 구체화된 뷰 · 자동 새로 고침
+28	매일 새로운 데이터	A	연도, 월, 일별
+28	장기 실행 AWS Glue 작업	B	작업자 유형을 확장
+29	Step Functions · 대규모 데이터 파일 모음을 병렬로	C	Map state
+30	중복 정보를 식별하고 제거	B	Glue ETL · FindMatches
+31	Redshift Spectrum · 가장 빠른 쿼리	B	컬럼형 저장
+31	Redshift Spectrum · 가장 빠른 쿼리	C	쿼리 조건자를 기반으로 데이터를 분할
+32	프라이빗 서브넷 · Lambda	C	동일한 서브넷
+32	Lambda · 비공개로 연결	D	동일한 보안 그룹 · 자체 참조 규칙
+33	API Gateway · 가끔 호출 · Python 스크립트	B	동시성이 프로비저닝된 · Lambda Python
+34	프로덕션 AWS 계정 · CloudWatch Logs · 보안 AWS 계정에 보안 로그를 전달	D	보안 AWS 계정에 대상 데이터 스트림 · 신뢰 정책 · 프로덕션 AWS 계정에서 구독 필터
+35	변경 데이터 캡처 · 전체 스냅샷	C	오픈 소스 데이터 레이크 형식 · 병합
+36	많은 수의 파티션 · 쿼리 계획 시간	A	Glue 파티션 인덱스 · 파티션 필터링
+36	많은 수의 파티션 · 쿼리 계획 시간	C	Athena 파티션 프로젝션
+37	스트리밍 · 30 분 동안 시간 기반 집계	D	Managed Service for Apache Flink
+38	gp2 에서 gp3 · 중단을 방지	C	기존 gp2 볼륨의 볼륨 유형을 gp3
+39	매일 · 여러 테이블에 걸친 SQL 조인 · Apache Parquet	A	뷰(view)를 생성 · Glue 작업을 예약
+40	Redshift · 쿼리 최적화 프로그램 · 이상 현상을 기록	B	STL_ALERT_EVENT_LOG
+41	하나 또는 두 개의 열 · Athena	D	Glue ETL · Apache Parquet
+42	지역 내에 있는 직원의 기록에만	B	Lake Formation 위치로 등록
+42	지역 내에 있는 직원의 기록에만	D	세분화된 액세스 제어 · 각 지역에 대한 데이터 필터
+43	Step Functions · EMR 작업을 실행할 수 없습니다	B	IAM 권한 · 액세스 분석기
+43	VPC · EMR 작업을 실행할 수 없습니다	D	흐름 로그 · 보안 그룹
+44	EC2 인스턴스가 종료되더라도 데이터를 유지	C	Elastic Block Store(Amazon EBS) 볼륨을 연결
+45	Athena · SQL 대신 Apache Spark	B	Athena 작업 그룹
+46	새 파티션 · 동기화 · 가장 짧은 대기 시간	C	Boto3 · create_partition
+47	SaaS · 타사 도구 · S3 버킷	B	AppFlow
+48	모든 제품 · WHERE year = 2023	B	extract(year FROM sales_data)
+49	Apache Parquet · 일회성 · 한 열만	B	S3 Select · SQL SELECT
+50	Redshift · 구체화된 뷰(view)에 대한 새로 고침 일정	C	쿼리 편집기 v2
+51	Lambda 함수 · Glue 작업 · 파이프라인을 조정	A	Step Functions 워크플로
+52	정기적으로 데이터 카탈로그를 업데이트 · 메타데이터에 대한 변경 사항	B	Glue 데이터 카탈로그 · 크롤러를 예약
+53	DynamoDB · 예측 가능한 처리량 · 매주 월요일	C	Application Auto Scaling · 프로비저닝 용량을 예약
+54	Hive 메타스토어 · 영구 스토리지 · 서버리스	B	Glue 데이터 카탈로그 · 외부 데이터 카탈로그
+55	노드 중 하나의 CPU · 90% · 로드 균형	B	분산 키 · 가장 큰 차원
+56	JSON · IoT · 데이터 구조가 변경	A	Glue 데이터 카탈로그 · Glue 스키마 레지스트리
+57	S3 버킷에 대한 모든 쓰기 · 다른 S3 버킷에 기록	D	CloudTraiL · 데이터 이벤트 · 쓰기 전용 이벤트
+58	EMR · Athena · 중앙 메타데이터 저장소	C	Glue 데이터 카탈로그
+59	행 수준 데이터 액세스와 열 수준 데이터 액세스	D	S3 · Lake Formation
+60	Athena · 쿼리 성능을 향상	C	동일한 AWS 리전
+60	.csv · 쿼리 성능을 향상	E	Apache Parquet
+61	대부분 쓰기 · CPU 사용률	A	성능 개선 도우미 · 쿼리를 최적화
+61	대부분 쓰기 · CPU 사용률	D	더 큰 인스턴스 크기
+62	인터리브 정렬 키 · 디스크 공간을 회수	C	VACUUM REINDEX
+63	거의 실시간 · 중첩된 JSON · 10 밀리초 미만	C	Kinesis Data Streams · DynamoDB
+64	사용자 그룹 · 필요한 PII 에만	A	Lake Formation · 데이터 필터 · IAM 역할
+65	15 분마다 · 스키마 변경	B	EventBridge 규칙 · Glue 워크플로 · Glue 크롤러
+65	S3 버킷 · 스키마 변경	D	Lambda 함수 · Glue 워크플로 · Glue 크롤러
+66	매일 한 번씩 · 1 시간 · Athena 사용 비용	B	쿼리 결과 재사용
+67	EVEN 배포 · 10MB 미만	C	작은 테이블에는 ALL · 기본 키와 외래 키
+68	Door_No · Zip_Code · 단일 열	B	DataBrew · NEST_TO_MAP
+69	특정 직원만 접근할 수 있는 암호화 키	C	SSE-KMS · IAM 정책
+70	예측할 수 없고 가변적인 · 밀리초 이내	D	S3 지능형 계층화 · 기본 액세스 계층
+71	자격 증명 · 하드 코딩	D	Secrets Manager
+71	Glue 작업 · 자격 증명	E	Glue 작업 IAM 역할 · 액세스 권한
+72	Redshift · 매달 한 번씩 · 수동으로 관리할 필요가 없는	B	Redshift Serverless
+73	.xls · 개별 고객 수	D	DataBrew · COUNT_DISTINCT
+74	Kinesis Data Streams · Redshift Serverless · 거의 실시간 분석	B	스트리밍 수집
+75	Athena · QuickSight 대시보드 · 권한이 부족	C	S3 버킷에 액세스
+75	Athena · QuickSight 대시보드 · 권한이 부족	D	S3 데이터를 해독
+76	SQL 과 유사한 구문 · 모든 데이터 소스	A	Glue 데이터 카탈로그 · Athena · PartiQL
+77	Glue 대화형 세션 · SageMaker Studio · 액세스 거부	B	신뢰 정책 · 서비스 주체 · sts:AssumeRole
+78	변경되는 데이터 스키마 · 15 분 이내	B	Glue · Apache Spark
+79	각 애플리케이션 · PII 를 동적으로 수정	B	S3 객체 Lambda 엔드포인트
+80	.csv 파일 · 100MB 미만	D	Glue Python 셸 · 팬더
+81	모든 폴더와 파일을 검색하지 않고 · 새 파티션	A	ALTER TABLE Orders ADD PARTITION · LOCATION
+82	압축되지 않은 .csv · 쿼리 런타임 및 스토리지 비용	C	Snappy · Apache Parquet
+83	Apache Airflow · 관리형 서비스 · 최소한의 리팩토링	C	MWAA · SQL 작업
+84	EMR · 파이프라인을 조정	C	Step Functions
+85	ALB · 분할되지 않은 테이블	B	파티션 메타데이터 · Glue 크롤러
+86	S3 파일 게이트웨이 · 전송이 성공적으로 완료	B	Glue 워크플로 · EventBridge
+87	PostgreSQL 의 실시간	A	Redshift Federated Query
+87	보관된 기록 데이터 · 최근 15 개월	C	UNLOAD · S3 · Redshift Spectrum
+88	WriteThroughputExceeded · 다른 샤드가 일반적으로 유휴	A	파티션 키 · 무작위로 생성된 키
+89	실행 계획 · 각 작업의 계산 비용	C	EXPLAIN ANALYZE
+90	CloudWatch Logs · 거의 실시간 · Splunk	B	Kinesis Data Firehose · 구독 필터
+91	사용자 역할 · 열 수준 데이터 액세스	A	Lake Formation · IAM 역할별
+92	DynamicFrame · 일일 증분 데이터만	B	작업 북마크
+93	흐름 로그를 수집 · 네트워크 트래픽을 분석	D	Apache Parquet · S3 · Athena
+94	몇 년에 한두 번만 업데이트 · 브로드캐스팅을 최소화	A	EVEN 분포에서 ALL 분포
+95	"San" 또는 "El"로 시작	B	city_name ~ ‘^(San|El)*’
+96	PostgreSQL 소스 · CDC · 긴 지연 시간	D	CloudWatch · CDCLatencySource
+97	10 초마다 · 30 초마다 · 가장 짧은 지연 시간	C	Kinesis Client Library · 5 초의 버퍼
+98	다양한 형식 · 매일 변환	A	Glue 크롤러
+98	매일 변환 · 테라바이트급의 보관된 데이터	D	EMR
+99	Glue · 특정 유효성 검사 규칙	B	사용자 지정 · 데이터 품질 규칙 세트
+100	gzip · 비정기적인 감사	A	Glacier 유연한 검색 · S3 Glacier Select
+101	Redshift 저장 프로시저 · 매일 자동	C	쿼리 편집기 v2 · 일정
+102	S3	B	Athena
+102	수백 명 · 일일 업데이트	E	QuickSight SPICE · 일일 새로 고침
+103	하이브리드 · 이식성과 오픈 소스	C	Managed Workflows for Apache Airflow
+104	NoSQL · 높은 OLTP · 밀리초	C	DynamoDB
+105	EventBridge · Lambda · AccessDeniedException	B	IAM 역할 · 리소스 기반 정책
+106	두 개의 서버 측 암호화 계층	B	DSSE-KMS
+107	Athena 쿼리가 대기열에	B	작업 그룹 · 프로비저닝된 용량
+108	북마크 · 후속 실행에서 다시 처리	D	필수 커밋 문이 없습니다
+109	Python 및 Bash 스크립트 · 리팩터링하도록 요구해서는 안 됩니다	B	Managed Workflows for Apache Airflow
+110	온프레미스 MySQL · 거의 실시간 · Redshift	B	DMS · 전체 로드와 CDC · Redshift
+111	별도의 버킷 · SQL JOIN · 서버리스 · ACID	C	Athena
+112	Account_B · Redshift 클러스터로 · DMS	A	eu-west-1 의 Account_B · DMS 복제 인스턴스
+113	별도의 COPY 명령 · 하나의 테이블 · 수집 속도	D	매니페스트 파일 · COPY 명령
+114	.csv 파일을 JSON · Apache Parquet	D	Lambda 함수 · Kinesis Data Firehose · Parquet
+115	Transfer Family · TLS 1.2 이상	C	보안 정책 · 최소 프로토콜 버전
+116	온프레미스 Apache Kafka · 리프랫폼	D	MSK · 서버리스
+117	Glue · 증분 데이터 처리	C	작업 북마크
+118	PutRecord · 정확히 1 회 전달	A	고유 ID · 중복 항목을 제거
+119	S3 버킷 · 의도하지 않은 파일 삭제	B	S3 버전 관리
+120	네트워크 사용량의 급격한 감소 · 가장 짧은 대기 시간	B	Kinesis 데이터 스트림 · Apache Flink
+121	데이터를 정리하고 준비 · Redshift 에 데이터를 로드	B	Glue DataBrew · Glue 를 사용하여 데이터를 Amazon Redshift
+122	Lambda · VPC · S3 버킷 · 시간 초과	B	VPC 게이트웨이 엔드포인트 · 라우팅
+123	일관되지 않은 필드 · 고객 레코드를 연결	B	Glue 크롤러 · FindMatches
+124	Glue 크롤러 · 테이블을 하나만	A	객체 형식, 압축 유형 및 스키마
+124	Glue 크롤러 · 테이블을 하나만	D	접두사 구조
+125	SQS · 메시지는 만료	A	메시지 보관 기간
+125	SQS · 다운타임	C	배달 불가 대기열(DLQ)
+126	시계열 데이터 · 거의 실시간 대시보드 · OpenSearch Service	A	OpenSearch 대시보드
+127	예측 불가능하고 가변적인 · 밀리초 이내	D	S3 Intelligent-Tiering · 기본 액세스 계층
+128	Kinesis 데이터 스트림 · 변환 · OpenSearch Service	A	Kinesis Data Firehose · Lambda
+129	Lake Formation · 캐나다에 있는 고객의 행	A	행 수준 필터
+130	타사 ID 공급자 · Redshift 쿼리 편집기 · 첫 번째 단계	B	IdP 를 ID 공급자로 등록
+131	최대 CPU 사용률 · 메모리 사용률은 30% 미만	C	작업 노드 · 컴퓨팅 최적화
+132	Glue 작업을 다시 실행 · 중복 없이	A	스테이징 Redshift 테이블 · 기존 행을 업데이트
+133	Redshift · 수백 개의 파일 · 최대 처리량	D	단일 COPY 명령
+134	공통된 고유 식별자가 없더라도 · 일치하는 레코드	D	FindMatches
+135	Athena · 제외된 .json 파일도 처리	C	다른 경로로 재배치
+136	Lambda · KMS 키로 암호화 · 콘텐츠를 검색하지 못했습니다	D	실행 역할 · KMS 키에 액세스
+137	1,000 개 · 데이터 품질 규칙을 편집	B	Glue Data Quality · API 호출 · Lambda
+138	마스터 브랜치에 풀 리퀘스트를 제기하기 전	C	git rebase master
+139	Region ID, Department ID, Role ID · 복합 정렬 키	A	Region ID
+139	Region ID, Department ID, Role ID · 복합 정렬 키	B	Region ID · Department ID
+140	수백만 개의 1KB JSON 파일 · 처리 시간을 줄여야	B	Glue 동적 프레임 · 파일 그룹화
+141	MWAA · 워크플로 실패를 진단	D	YourEnvironmentName-Task
+142	Redshift Spectrum · 환경 외부	A	프라이빗 서브넷 · 인터페이스 VPC 엔드포인트 · NAT 게이트웨이
+142	타사 데이터 공급자 · 환경 외부	C	향상된 VPC 라우팅 · Direct Connect
+143	새 파일이 S3 버킷에 도착 · 거의 실시간으로 Amazon Redshift	D	S3 이벤트 알림 · Lambda
+144	Kinesis Data Streams · 실시간 쿼리 · Redshift	D	Redshift 스트리밍 수집 · 구체화된 뷰
+145	Oracle · 증분 데이터 · 단조롭게 증가하는 값	B	Glue · JDBC · 작업 북마크
+146	Oracle · 기본 키 · 매일 테이블	C	지속적인 복제 · DMS · Parquet
+147	10바이트 · 매초 최대 10,000개 · 샤드의 처리량 효율성	B	Kinesis Producer Library(KPL)
+148	중복을 제거 · 철자 오류	A	FindMatches
+149	KPL · 중복된 데이터를 수신	A	네트워크 관련 시간 초과
+149	KCL · 중복된 데이터를 수신	C	샤드, 레코드 프로세서 · 수가 변경
+150	JDBC · 매시간 주문을 추적	A	Glue · Redshift · QuickSight
+151	Neptune · 그래프 애플리케이션	A	Gremlin
+151	Neptune · 그래프 애플리케이션	D	SPARQL
+152	최적의 처리량 · 각 내부 소비자에 대한 전용 처리량	A	PutRecords · 향상된 팬아웃
+153	열 집합을 선택	A	열 형식
+153	일일 주문	C	주문 날짜를 기준으로 분할
+154	7 년 · 루트 사용자도 · S3 객체 잠금	B	컴플라이언스 모드 · 7 년
+155	동일한 스키마 · 새 빈 테이블	D	CREATE TABLE · WITH NO DATA
+156	데이터 하위 집합 · 미국에 위치한	A	INSERT INTO · WHERE country=’usa’
+157	Redshift Serverless	B	Redshift 데이터 공유
+157	중앙 거버넌스 · 열의 하위 집합	D	Lake Formation 카탈로그
+158	Glue Studio · 사전 정의된 임계값 · 데이터 품질 규칙	B	Evaluate Data Quality · DQDL
+159	EKS · 로그를 애플리케이션의 추적과 상관	A	FluentBit · OpenTelemetry
+159	EKS · 로그를 애플리케이션의 추적과 상관	D	OpenSearch
+160	DynamoDB · OpenSearch Service · 거의 실시간	C	DynamoDB Streams · Lambda
+161	Redshift · 분포 키로 사용할 적합한 열이 없습니다	C	AUTO
+162	미리 계산 · SPICE · 구체화	A	데이터세트에서 계산된 필드
+163	Teradata · BigQuery · Iceberg · 데이터를 조인	B	Athena 페더레이션 쿼리 커넥터 · 병합 작업
+164	EKS · 컨테이너에 AWS 자격 증명을 임베드하고 싶어하지 않습니다	B	IAM 역할 서비스 계정(IRSA)
+165	서비스 계정과 해당 자격 증명 · 공용 인터넷 · 전송해서는 안 됩니다	B	Direct Connect · Secrets Manager
+166	데이터 카탈로그 · 증분 업데이트 · SQS	A	S3 이벤트 기반 AWS Glue 크롤러
+166	데이터 카탈로그 · 증분 업데이트 · SQS	C	Lambda · 직접 업데이트
+167	불완전한 데이터 · SNS	C	데이터 품질 검사 · EventBridge · SNS
+168	Redshift · 각 클레임 · 난독화된 PII	C	별도의 Amazon Redshift 데이터베이스 역할 · 마스킹 정책
+169	MSK · RootDiskUsed	A	브로커의 스토리지를 확장 · 자동으로 확장
+170	S3 · RDS · 스토리지 형식 메타데이터	B	Glue 크롤러 · 분류기
+171	DataBrew · 사용자 지정 PII 범주	B	사용자 지정 데이터 품질 규칙
+172	비어 있거나 필수 필드 · 완전하고 유효한 경우에만	B	Glue Data Quality · DQDL
+173	불완전한 멀티파트 업로드와 오래된 버전	C	S3 Storage Lens
+174	Firehose · Athena 비용을 절감 · 다시 만들고 싶지 않습니다	A	Apache Parquet · YYYYMMDD · 큰 버퍼 · Glue · ALTER TABLE ADD PARTITION
+175	DynamoDB · 1 개월 후 · 자동으로 삭제	A	DynamoDB TTL
+176	QuickSight · 교차 계정 액세스	B	리소스로 S3 버킷을 추가
+176	KMS · 교차 계정 액세스	D	IAM 정책 · KMS 키에 대한 액세스
+177	업로드되는 즉시 · 일회성 쿼리 · 대시보드	D	Lambda · S3 Event Notifications · Athena · QuickSight
+178	각 지역 EFS · 단일 데이터 세트	C	각 지역에 Lambda · 마운트 · 데이터 과학 팀의 지역에 있는 Amazon S3
+179	SSL/TLS 인증서를 자동으로 갱신	B	Certificate Manager(ACM)
+180	분석에 사용하기 전에 마스크	A	Glue DataBrew
+180	일부 사용자	D	IAM · 액세스를 제어
+181	EMR · 저장 중과 전송 중 · PEM	C	EMR 보안 구성 · KMS 키 · PEM 파일의 Amazon S3 경로
+182	Redshift · 실시간 재고 권장	A	Redshift ML
+182	재고 수요에 대한 예측	B	SQL · 원격 SageMaker 엔드포인트
+183	CSV 파일 · 열 이름을 바꾸고 · 두 번째 행을 무시	D	Glue DataBrew 레시피
+184	Redshift · 압축 인코딩	B	ANALYZE COMPRESSION · 수동으로 업데이트
+185	30 일 이상 · 드물게 액세스	A	수명 주기 정책 · S3 Standard-IA
+186	QuickSight · 드릴다운 수준에 관계없이 · 지역의 총 수익	C	수준 인식 계산 · LAC-A
+187	S3 · PII 가 포함되어 있는지 확인	A	Macie · 자동화된 민감한 데이터 검색
+188	Athena · 기존 테이블의 빈 복사본	B	CREATE TABLE · WITH NO DATA
+189	쿼리가 데이터를 반환하지 않는다고	A	올바른 Amazon S3 위치
+189	연도별로 로그를 분할 · 쿼리가 데이터를 반환하지 않는다고	C	MSCK REPAIR TABLE
+190	실패와 재시도 · Python 을 사용하여 작업을 조율	A	Managed Workflows for Apache Airflow
+191	많은 AWS Lambda 함수 · 사용자 지정 Python 스크립트	B	Lambda 레이어에 패키징
+192	S3 버킷 · (PII)에 액세스할 수 없도록	B	S3 Object Lambda · Comprehend
+193	데이터 액세스 정책을 위반 · 사용자 이름	C	CloudTrail · 객체 수준 이벤트 · CloudWatch 알람
+194	Redshift · JSON 형식	A	SUPER
+195	MySQL · Salesforce · 매일 밤	C	AppFlow · Glue · Step Functions
+196	S3 · 1 년 이상 된 로그를 자동으로 삭제	A	S3 수명 주기
+197	Step Functions · 수신 데이터의 내용에 따라	B	선택(Choice)
+198	2024 년 초부터 · 오류 코드 · 10 개	A	errorcode is not null · eventtime >= · limit 10
+199	S3 · PII 를 감지	C	Macie
+200	Redshift · 각 사용자의 직무, 권한	A	역할 기반 액세스 제어(RBAC)
+201	Glue 데이터 품질 점수 · DataZone 포털	C	DQDL · DataZone 프로젝트 · 데이터 품질 구성을 활성화
+202	Redshift · 모든 사용자 활동과 연결 활동	A	로깅을 활성화 · S3 버킷
+203	Teradata 에서 Amazon Redshift	B	SCT · 스키마 · DMS
+204	중앙 데이터웨어하우스 · 쿼리 실행 횟수는 예측할 수 없습니다	A	Redshift Serverless · RMS
+205	Kinesis · 핫 샤드	A	무작위 파티션 키
+206	실패하거나 성공할 때 실시간으로 알림 · Step Functions	D	EventBridge 규칙 · SNS
+207	다른 Lambda 함수 · throttling	C	예약된 동시성
+208	비PII 데이터 · 제한된 직원 그룹	C	Lake Formation 권한
+209	KMS · 리전 간 스냅샷	A	KMS 키 · 스냅샷 복사 권한
+209	Redshift · 리전 간 스냅샷	C	스냅샷 복사를 활성화 · 권한의 이름
+210	여러 소스 데이터베이스 · 기존 데이터와 향후 모든 변경 사항	C	DMS
+211	여러 날짜 범위 · 주문 날짜	A	주문 날짜를 기준으로 데이터를 분할 · Athena
+212	참조 데이터 세트 · 정확히 일치 · DQDL	B	Referentiallntegrity · = 1.0
+213	PostgreSQL · 지속적으로 업데이트 · Redshift	B	DMS · 전체 로드 · CDC
+214	CSV 및 JSON · SQL 쿼리 · 비용 효율적	C	Glue 크롤러 · 데이터 사용량 임계값 · Athena 작업 그룹
+215	Aurora · 최소한의 지연 · Redshift 테이블과 조인	B	제로 ETL 통합 · 구체화된 뷰
+216	S3 버킷 · Redshift 클러스터로 데이터를 복사하는 AWS Lambda	B	S3 이벤트 알림 · SQS · Lambda
+217	중복을 생성해서는 안 됩니다 · 마지막 네 글자 · 전체 값	A	동적 데이터 마스킹 정책
+218	Lake Formation · s3://examplepath 가 등록되지 않았습니다	B	Lake Formation 에 S3 위치를 등록
+219	비즈니스 메타데이터와 용어집	C	DataZone · 메타데이터 양식
+220	MERGE INTO · WHEN MATCHED · THEN DELETE	A	테이블 모두에 있는 · accounts 테이블에서 삭제
+221	S3 버킷 · 100KB 에서 300KB · Redshift	A	COPY 명령 · Lambda · EventBridge
+222	차원 테이블 · 1TB · 변경 사항을 업데이트	D	EMR · Apache Hudi · Spark update
+223	Glue Apache Spark · 장치에 남은 공간이 없습니다	B	Spark UI · 데이터 불균형
+223	Glue Apache Spark · 장치에 남은 공간이 없습니다	D	--write-shuffie-files-to-s3 · 솔팅
+224	동일한 보안 그룹 · 인바운드 SSH	A	모든 TCP 포트 · 보안 그룹을 소스로
+225	null 값 · 참조 무결성	B	데이터 품질 평가 · IsComplete · ReferentialItegrity
+226	품질 검사 · 변환 · 관계형 데이터베이스	A	Glue ETL · Glue Data Quality · RDS for MySQL
+227	Redshift · 매주 한 번씩 · S3 버킷으로 전송	B	Glue 작업 · Redshift UNLOAD · 일정
+228	각 부서에 고유한 액세스 권한 · 하나의 쿼리	A	전용 스키마 · 스키마 수준
+229	MSK · Redshift · 스트리밍 데이터	A	외부 스키마 · 구체화된 뷰
+230	200KB · 44,000 개의 파일	C	Glue DynamicFrame 그룹화
+231	여러 SaaS · QuickSight	C	AppFlow · S3 · Glue
+232	애플리케이션 로그 · 거의 실시간으로 쿼리하고 시각화	B	OpenSearch · CloudWatch Logs · 구독 필터
+233	CSV 형식 · 일일 분석 · 저장 및 검색 비용	C	Apache Parquet
+234	분할되어 있 · 스캔되는 데이터 양을 최소화	A	파티션 필터
+235	내부 트래픽만 허용 · QuickSight · 아웃바운드 트래픽	A	Redshift 포트로 인바운드 트래픽
+236	예측할 수 없는 시간 · Glue 워크플로 · 최대한 빨리	B	이벤트 기반 AWS Glue 트리거 · CloudTrail · EventBridge · PutObject
+237	파일을 추가할 때마다 · 1 분 미만 · 이메일	C	Lambda · S3 이벤트 알림 · SNS
+238	DynamicFrame · 우편번호 · 유효하지 않은 문자	A	PySpark 용 스키마 정의 · DynamicFrame 에 전달
+239	Glue 워크플로 · 실패할 때마다 이메일	B	SNS · FAILED · EventBridge
+240	Glue 작업 · 파이프라인 장애 · 알림	C	EventBridge · CloudWatch 알람 · SNS
+241	Glue Apache Spark · 개별 단계에 대한 지표	A	Spark UI
+242	고도로 분할된 테이블 · 파티션 관리를 자동화	B	파티션 프로젝션 · 날짜 범위
+243	Apache Iceberg · Glue Apache Spark	C	--datalake-formats · Iceberg
+243	100TB · Glue Apache Spark	D	--enable-auto-scaling · true
+244	정렬-병합 조인 · 장치에 남은 공간이 없습니다	A	Glue Spark 셔플 관리자
+245	이전 검증 단계 · 24 시간 이내	A	Step Functions · 표준 워크플로 · 콜백 대기
+246	거의 동시에 · 동일한 서브넷 · 사용 가능한 주소가 없습니다	A	IP 주소가 충분하지 않습니다
+247	클러스터 모드 · Spark 드라이버 표준 오류	B	영구 애플리케이션 UI · 첫 번째 YARN 컨테이너 로그
+248	동시에 처리 · 처음 두 프로세스가 완료된 후에만	C	Glue 워크플로 · 병렬로 실행
+249	계정 A · 계정 B · Lambda 실행 역할	B	읽기 권한 · 리소스 기반 정책 · 데이터 스트림에 추가
+250	스키마 변경 · 매일 파티션	D	Glue 크롤러 · 일정
+251	실수로 삭제되지 않도록 · 온프레미스 서버 · 완전 관리형 AWS 수집	B	Kinesis Agent · Data Firehose · 버전 관리
+252	Athena · 데이터 형식을 최적화 · 가장 짧은 쿼리 시간	B	ORC · Glue Data Catalog
+252	Athena · 데이터 형식을 최적화 · 가장 짧은 쿼리 시간	D	Apache Parquet · Glue Data Catalog
+253	매출 데이터 · 특정 기간	B	SALE_DATE · 각 날짜에 대한 파티션
+254	Redshift 테이블의 스키마 변경	A	JDBC · Glue 크롤러 · 매일
+255	여러 Amazon S3 버킷 · 독점 데이터 형식 · PII	B	관리형 데이터 식별자 · Amazon Made
+256	DynamoDB · 지정된 기간보다 오래된	A	DynamoDB TTL · TTL 속성
+257	RideStatus · 각 운전자가 완료한 승차 기록 · 전체 테이블을 스캔하지 않고	D	RiderID 와 RideStatus · 필터 표현식
+258	Lambda · 128MB · CPU 사용량이 종종 100%	A	메모리를 512MB
+259	Glue ETL · diskSpaceUsed_MB	B	Glue 대신 Amazon EMR
+260	매출 테이블을 조인 · 100 억 개 · 9 억 개	B	KEY 분산 · 카디널리티가 높은 열
+260	매출 테이블을 조인 · 100 억 개 · 9 억 개	E	Redshift Advisor
+261	Iceberg · 쿼리 성능이 저하	A	열 수준 통계
+261	Iceberg · 쿼리 성능이 저하	B	자동으로 압축
+262	완전 관리형 서버리스 · Spark 를 계속 · 오케스트레이션	A	Glue 로 마이그레이션 · Glue 워크플로우
+263	해당 리전 내에서만 · AssumeRole · 임시 자격 증명	A	IAM 역할 · 세션 정책
+264	S3 버킷에서 Amazon Redshift · 민감한 데이터를 난독화	D	Glue 작업 · 동적 마스킹
+265	스트리밍 데이터 · 집계하고 필터링 · S3	B	내장된 데이터 변환 · Data Firehose
+266	학습 데이터 · 데이터 품질 규칙 · S3 버킷	B	Glue DataBrew · 규칙 세트 · 프로파일 작업 · EventBridge
+267	Glue Data Catalog · 누락되었거나 최신 정보가 아님	A	최신 S3 파티션 변경 사항
+268	RDS for MySQL · Redshift · 당일 거래 내역과 과거 판매 패턴	B	Redshift 페더레이션 쿼리
+269	준비하고 표준화 · 코드를 작성하지 않고	C	데이터 준비 레시피 변환 · Glue Studio
+270	RDS for Oracle · 모든 테이블 · REST API · 거의 실시간	C	DMS · Kinesis Data Streams · S3 · Lambda
+271	Redshift · 복잡한 변환 쿼리 · 몇 시간	D	구체화된 뷰
+272	정상 업무 시간 · SQL 쿼리 · 비용 효율적	B	Glue Flex Job · Redshift Serverless
+273	각 단계 · 실패 시 자동으로 재시도	B	Lambda · Step Functions · Glue 작업
+274	특정 뷰 · 모든 데이터 접근을 감사 · PII	B	Glue Data Catalog 뷰 · CloudTrail · Lake Formation · 보안 정의 뷰
+275	S3 와 Amazon RDS · 보존 기간 · 악의적으로 삭제되지 않도록	C	AWS Backup · 규정 준수 모드 · 자격 증명 모음 잠금
+276	전송 과정 · 무결성을 독립적으로 검증	C	SHA-256 체크섬 · SDK
+277	5 시간 이내 · 7 년 · WORM	C	S3 객체 잠금 · S3 Glacier Flexible Retrieval · 7 년
+278	각 단계는 스크립트를 실행 · 완전 관리형 및 서버리스	A	Glue 작업 및 워크플로
+279	60 일 · 드물게 접근 · 1 시간 이내 · 365 일 후	B	S3 Standard-IA · S3 Glacier Flexible Retrieval · 만료
+280	파티션 키 값을 알고 · DynamicFrame · 최소한의 읽기 용량	D	쿼리 · 키 조건식에 파티션 키
+281	멀티테넌트 Amazon EMR · 특정 팀만 접근	A	EMR 스텝에 대한 런타임 역할
+282	50KB 에서 100KB · Iceberg · 파일 수가 증가	C	임계값 · 자동 압축
+283	Kinesis Data Streams · Firehose · 상태를 모니터링	B	CloudWatch 알람 · IncomingBytes, OutgoingBytes, DeliveryToS3.Success
+284	트래픽 급증 · 밀리초 · 보조 속성	A	온디맨드 용량 · DynamoDB · 전역 보조 인덱스(GSI)
+285	로그 파일 · 동일한지 검증	A	CRC32 체크섬 · S3 객체 메타데이터
+286	EventBridge 스케줄러 · FailedInvocations	A	데드 레터 큐
+287	1TB · 세 개의 DataFrame · 병렬로 저장	B	세 개의 AWS Lambda 함수
+288	Kinesis Data Streams · 복잡하고 상태를 유지하는 변환	B	Managed Service for Apache Flink
+289	VPC 내에 배포된 워크로드만	A	VPC 에서 발생한 트래픽만 · S3 버킷 정책
+290	알려진 문제 · 예상치 못한 데이터 품질 문제	A	이상 탐지 · Glue 데이터 품질
+291	Iceberg · 여러 개의 작은 데이터 파일	D	컴팩션
+292	Athena · 당일 · 일부 속성	A	여러 개의 ORC · 날짜별로 파티셔닝 · 컬럼형 푸시다운
+293	7 년 이상 · 영구적으로 삭제	A	S3 수명 주기 정책
+294	다른 AWS 계정 · Redshift · 동일한 데이터 공유	C	GRANT USAGE ON DATASHARE · TO ACCOUNT
+295	DynamoDB · 1 년 · 5 년 동안 아카이빙	D	DynamoDB Streams · TTL · Lambda · S3 Glacier Deep Archive · S3 수명 주기
+296	버전 관리 · 두 배로 증가 · 영구적으로 삭제	D	현재 버전과 만료된 버전
+297	-50°C ~ 150°C · 타임스탬프 값이 누락	A	Glue DataBrew · 완전성 규칙 · 숫자 범위
+298	타사 데이터 세트를 통합	A	Data Exchange · API 호출
+299	1 주일 후 · 7 년 · 언제든지 쉽게 접근	C	7 일 후 · S3 Glacier Instant Retrieval · 7 년 후
+300	CloudWatch Logs · PII 데이터를 마스킹	B	데이터 보호 정책
+301	EC2 · JDBC · RDS · 동일한 서브넷	C	데이터베이스 보안 그룹 · EC2 인스턴스에서 연결을 허용
+302	실시간 분석 · 클릭스트림 데이터를 수집	C	Kinesis Data Streams · Data Firehose · S3
+303	배송일이 주문일보다 크고 도착일이 배송일보다 큰지	C	Glue Data Quality · 세 개의 날짜 열 · 사용자 지정 규칙
+304	API 기반 액세스 · 동시 쓰기 · 6,500 건	D	프로비저닝된 Amazon DynamoDB · DynamoDB API
+305	무기한으로 보존 · Redshift 클러스터에서 분석	B	S3 · Apache Parquet · Redshift Spectrum
+306	각 부서 · 일부에만 접근 · 최소 권한	C	Lake Formation · LF 태그 · LF-TBAC
+307	30 일마다 · 자격 증명을 갱신 · 코드를 수정할 필요가 없는	C	Secrets Manager · API 호출
+308	Aurora MySQL · 거의 실시간 · 서버리스	D	Aurora Zero-ETL · Redshift Serverless
+309	Athena · 조인 순서	B	왼쪽에 큰 테이블 · 오른쪽에 작은 테이블
+310	Aurora 에서 Amazon Redshift	B	통합을 사용하는 Amazon Redshift
+310	30 개 테이블 · 모든 데이터를 매시간	C	ETL 이 필요 없는 통합 · 필요한 테이블만
+311	새 데이터 · 매시간 · 오류 처리	B	EventBridge · Lambda · SQS
+312	Redshift · S3 버킷에 업로드 · 네트워크 연결을 설정	A	쓰기 권한이 있는 IAM 역할 · Redshift 클러스터와 연결
+313	데이터 준비 단계를 수행하기 전에 · 데이터 프로파일링	A	Glue DataBrew · 프로파일링 작업
+314	클릭스트림 · Redshift · 쿼리 지연 시간을 최소화	C	Kinesis Data Streams · Redshift 스트리밍 수집 · 구체화된 뷰
+315	오류 유형에 따라 각 팀에 지연 없이 알림	B	서로 다른 이벤트 패턴 · EventBridge · SNS
+316	Glue · EMR · 종속성 관리 · 자동 재시도	C	MWAA · Apache Airflow · DAG
+317	Quick Suite · 자연어 쿼리	B	Q 를 활성화
+318	SageMaker Unified Studio · 독립적인 제어 · 승인 · 중앙 집중식 사용자 인증	D	별도의 도메인 단위 · IAM Identity Center · 액세스 요청
+319	RA3 · 여러 하위 팀 · 즉시 액세스	C	프로듀서 클러스터와 컨슈머 클러스터 · Redshift 데이터 공유
+320	거의 실시간 리전 동기화 · 데이터 순서 · 500 밀리초 미만	B	MSK · Replicator · TLS 암호화 · IAM 인증
+321	거의 실시간으로 데이터를 검색 · 각 데이터 팀이 소유	C	OpenSearch Service · 별도의 클러스터
+322	Redshift · 열을 제외한 모든 열	A	SELECT * EXCLUDE
+323	S3 · 실수로 인한 삭제	A	버전 관리 · MFA 삭제
+324	유효한 이메일 주소의 비율 · 90% 미만	C	임계값 > 0.9 · [%@%.%]
+325	특정 접두사 · 업무 시간	C	s3:prefix · aws:CurrentTime · DateGreaterThanEquals · DateLessThanEquals
+326	RDS for MySQL · 데이터를 수정 · 인스턴스를 변경	D	기본 감사 로깅 · CloudWatch Logs · CloudTrail
+327	병렬로 처리 · 실패한 레코드가 15%를 초과	B	ToleratedFailurePercentage · 15% · Step Functions 분산 맵
+328	일회성 성과 보고서 · 불필요한 데이터 이동을 방지	D	Athena Federated Query
+329	다단계 ETL · 서버리스 ETL 워크플로	A	Step Functions · 자동 재시도
+329	다단계 ETL · 서버리스 ETL 워크플로	B	Glue 워크플로 · ETL 작업 그래프
+330	원본 파일을 90 일 동안 보관	C	S3 Standard · 만료
+331	교재를 정확하게 인용 · 여러 언어	B	Bedrock Knowledge Bases · 출처 인용 · 다국어 모델
+332	접근을 제한 · 관리형 키 · 자격 증명 · 자동으로 갱신	B	IAM 정책 · SSE-KMS · Secrets Manager
+333	반정형 · 자주 읽 · 밀리초	D	DynamoDB 테이블 · DynamoDB 가속기 캐시
+334	동시 분석 쿼리 · 테이블 수준 잠금 · 교착 상태	D	별도의 Amazon Redshift 클러스터 · 데이터베이스 간 쿼리 · 데이터 공유
+335	센서 범주별 · 매일 복잡한 쿼리	C	Parquet · 센서 범주별로 데이터를 분할 · 날짜별로 데이터를 정렬
+336	오래된 기록을 삭제 · staging 테이블에서 최신 데이터	D	Redshift 저장 프로시저
+337	Firehose · 적합한 형식으로 관련 로그만	B	구독 필터 · Lambda 함수
+338	실시간으로 분석 · 수백만 건의 이벤트	A	Kinesis Data Streams · Lambda · Redshift
+339	Athena · 동일한 매개변수로 여러 번	C	쿼리 결과 재사용
+340	사용자 정의 내부 라이브러리 · 복잡한 PySpark 변환	A	Glue Studio · PySpark 작업 · Glue 데이터 연결
+341	Lambda · ERROR 레벨 · WARN 레벨	C	JSON 로그 형식
+342	preprocessing · Lambda 함수 · 오류 세부 정보	C	lambda/preprocessing · Lambda 로그
+343	Redshift · 소속된 부서의 기록에만	D	행 수준 보안 정책 · 각 부서의 역할
+344	DynamoDB · 7 영업일보다 오래된 데이터	A	TTL · 만료 타임스탬프
+345	Glue 작업 · 세 개의 AWS Lambda · 파이프라인 계보	A	Step Functions · 워크플로 스튜디오
+346	수집 속도를 저하시키지 않으면서 · Spark 스트리밍 · Iceberg	C	Kinesis Data Streams · 읽기 시 병합(MoR) · 압축 최적화
+347	실시간 처리를 중단하지 않고 · 중복 없이 · 과거 데이터를 재처리	A	확장 보존 기간 · DynamoDB 체크포인트 · 멱등성 컨슈머 · 별도의 처리 경로
+348	새로운 데이터를 자동으로 감지 · 민감한 데이터를 마스킹	D	EventBridge · Glue 워크플로 · Glue DataBrew
+349	SageMaker AI · 데이터셋을 검색 · 모든 데이터 액세스를 추적	A	SageMaker Assets · 승인 워크플로우
+350	SNS · Publish 및 PublishBatch · 감사	C	데이터 이벤트 · CloudTrail Lake
+351	스키마 변형 · 재사용 가능한 규칙 기반 프로파일링	C	Glue DataBrew · 프로파일링 작업 · 레시피 액션
+352	Apache Spark · 이벤트 기반 스케일링 · EKS	B	EKS 에서 Amazon EMR · KEDA
+353	매일 한 번 · 전문 검색 · 5 분 이내	B	시간 기반 트리거와 이벤트 기반 트리거 · Step Functions · OpenSearch Service
+354	SAM · 패키징하고 배포	A	S3 이벤트 소스 · sam build · sam deploy --guided
+355	status=01 파티션 위치는 비어 · 메타데이터 불일치	B	ALTER TABLE DROP PARTITION
+356	Redshift Data API · 네트워크 내에 유지	A	Data API 를 위한 Amazon VPC 엔드포인트
+357	다른 AWS 계정 · 검색하고 액세스 권한을 요청 · 데이터 계보	B	SageMaker Unified Studio 데이터 카탈로그
+358	개발, 테스트 및 운영 AWS 계정 · CloudFormation · 중앙 집중식 관리	B	서비스 관리형 권한 · CloudFormation StackSets · Organizations
+359	Glue 데이터 카탈로그 · 부서별 소유권 · 세분화된 액세스 제어	B	Lake Formation · LF-TBAC
+360	매달 · 보조 리전 · 180 일 · 콜드 스토리지	C	AWS Backup · StartExportTask · S3 수명 주기 · S3 Glacier
+361	5~30 분 · 자동으로 확장 · 각 파일을 한 번만	B	작업 북마크 · Glue 작업 · 자동 확장
+362	새로운 열이 추가 · 미리 정의된 열 이름	A	테이블을 Athena 에 생성 · 테이블을 업데이트
+363	근거 자료 · 자연어로 추가 질문	B	Bedrock 지식 기반 · RAG
+364	표준화된 용어 · 비즈니스 데이터 카탈로그	B	SageMaker Catalog · 비즈니스 용어집 · Glue Data Catalog
+365	OpenSearch Service · 높은 재현율 · 증분 업데이트 · 복잡한 필터링	B	M 값이 16 · efConstruction 값이 200 · Lucene · HNSW
+366	Aurora PostgreSQL · 초당 1,000 건 · 100 밀리초 미만	B	ef_construction=128 · m=16 · HNSW · pgvector
